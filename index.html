@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Priyadarshan C S portfolio</title>
-<meta name="claude:search" content="Editorial poster-style portfolio of a Java backend, full stack and AI engineer. A huge condensed name rises in over a dot-print portrait that reacts to the cursor, then skills, two projects with pictures and code links, before and after results, experience and contact details. Cream, near-black and lime. Also: online resume, CV, personal website.">
+<meta name="claude:search" content="Editorial poster-style portfolio of a Java backend, full stack and AI engineer. A huge condensed name rises in over a still dot-print portrait, then skills, two projects with pictures and code links, before and after results, experience and contact details. Cream, near-black and lime. Also: online resume, CV, personal website.">
 <meta name="description" content="Java backend, full stack and AI engineer in Bengaluru with 6+ years of experience.">
 <meta property="og:title" content="Priyadarshan C S"><meta property="og:description" content="Java backend, full stack and AI engineer in Bengaluru with 6+ years of experience."><meta property="og:type" content="website"><meta property="og:url" content="https://csdhruv007.github.io/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -126,24 +126,12 @@ document.getElementById('sk').innerHTML=[
 /* Portrait: the source photo is small, so draw it as a dot print that stays sharp */
 const ph=document.getElementById('ph'),cv=document.getElementById('dots');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=1080,cx=cv.getContext('2d');let dots=[];
-const draw=(grow,mx,my,pull)=>{cx.fillStyle='#d8e354';cx.fillRect(0,0,N,N);cx.fillStyle='#12160c';cx.beginPath();
-  for(const o of dots){let {x,y,r}=o;
-    if(grow<1){const k=Math.min(1,Math.max(0,grow*2.1-o.d));if(!k)continue;r*=k<.7?k/.7*1.35:1.35-(k-.7)/.3*.35}
-    if(pull>.01){const dx=x-mx,dy=y-my,q=dx*dx+dy*dy;if(q<44100){const f=(1-Math.sqrt(q)/210)**2*pull,l=Math.sqrt(q)||1;x+=dx/l*f*46;y+=dy/l*f*46;r*=1-f*.45}}
-    cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)}
-  cx.fill()};
+const draw=()=>{cx.fillStyle='#d8e354';cx.fillRect(0,0,N,N);cx.fillStyle='#12160c';cx.beginPath();for(const {x,y,r} of dots){cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)}cx.fill()};
 const print=()=>{const t=document.createElement('canvas');t.width=t.height=270;const q=t.getContext('2d',{willReadFrequently:true});q.imageSmoothingQuality='high';q.drawImage(ph,0,0,270,270);const d=q.getImageData(0,0,270,270).data,g=7.2,co=Math.SQRT1_2,e=z=>Math.min(267,Math.max(2,z/4|0));
   for(let i=-5;i<220;i++)for(let j=-110;j<110;j++){const x=(i*co-j*co)*g,y=(i*co+j*co)*g;if(x<-6||y<-6||x>N+6||y>N+6)continue;
     const k=(e(y)*270+e(x))*4,l=(d[k]*.3+d[k+1]*.59+d[k+2]*.11)/255,v=Math.min(1,Math.max(0,(.68-l)/.54))**1.45,r=g*.74*Math.sqrt(v);
-    if(r>.7)dots.push({x,y,r,d:Math.hypot(x-480,y-560)/760+Math.random()*.12})}
-  if(calm)return draw(1);
-  let t0,mx=0,my=0,want=0,pull=0,busy=true;
-  const loop=now=>{t0??=now+250;const grow=Math.min(1,Math.max(0,(now-t0)/1500));pull+=(want-pull)*.14;draw(grow,mx,my,pull);
-    if(grow<1||want||pull>.01)requestAnimationFrame(loop);else{busy=false;draw(1)}};
-  requestAnimationFrame(loop);
-  const box=cv.parentElement,wake=()=>{if(!busy){busy=true;requestAnimationFrame(loop)}};
-  box.addEventListener('pointermove',v=>{const b=cv.getBoundingClientRect();mx=(v.clientX-b.left)/b.width*N;my=(v.clientY-b.top)/b.height*N;want=1;wake()});
-  for(const n of['pointerleave','pointercancel'])box.addEventListener(n,()=>want=0)};
+    if(r>.7)dots.push({x,y,r})}
+  draw()};
 /* Shrink the big lettering if a wider fallback font is in use */
 const h1=document.querySelector('h1'),xl=document.querySelector('.xl');let fw=0;
 const fit=()=>{fw=innerWidth;for(const e of[h1,xl]){e.style.fontSize='';const w=Math.max(...(e===xl?[...e.children].map(x=>x.scrollWidth):[e.scrollWidth])),m=e.clientWidth;if(w>m)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*m/w*.99+'px'}};
